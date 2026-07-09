@@ -12,6 +12,7 @@ import {
   ComputerTerminal01Icon,
   DashboardSquare01Icon,
   File01Icon,
+  Folder01Icon,
   McpServerIcon,
   MessageMultiple01Icon,
   Moon02Icon,
@@ -578,6 +579,10 @@ function ChatSidebarComponent({
   const isSkillsActive = pathname === '/skills'
   const isMcpActive = pathname === '/mcp'
   const isFilesActive = pathname === '/files'
+  const isDstnyCockpitActive =
+    pathname === '/dstny-cockpit' ||
+    pathname === '/projects' ||
+    pathname === '/dstny-documents'
   const isPlaygroundActive = pathname === '/playground'
   const isAgoraActive = pathname === '/agora'
   const isTerminalActive = pathname === '/terminal'
@@ -590,7 +595,15 @@ function ChatSidebarComponent({
   const echoStudioEnabled = useSettingsStore(
     (state) => state.settings.experimentalEchoStudio,
   )
-  const mainRoutes = ['/chat', '/new', '/files', '/terminal']
+  const mainRoutes = [
+    '/chat',
+    '/new',
+    '/dstny-cockpit',
+    '/projects',
+    '/dstny-documents',
+    '/files',
+    '/terminal',
+  ]
   const knowledgeRoutes = ['/memory', '/skills']
   const systemRoutes = ['/settings', '/logs']
 
@@ -798,7 +811,13 @@ function ChatSidebarComponent({
       label: t('nav.chat'),
       active: isChatActive,
     },
-
+    {
+      kind: 'link',
+      to: '/dstny-cockpit',
+      icon: Building01Icon,
+      label: 'Cockpit Dstny',
+      active: isDstnyCockpitActive,
+    },
     {
       kind: 'link',
       to: '/files',

@@ -18,6 +18,7 @@ import { Route as SwarmRouteImport } from './routes/swarm'
 import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ReserveRouteImport } from './routes/reserve'
+import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ProfilesRouteImport } from './routes/profiles'
 import { Route as PlaygroundRouteImport } from './routes/playground'
 import { Route as OperationsRouteImport } from './routes/operations'
@@ -28,6 +29,8 @@ import { Route as HermesWorldRouteImport } from './routes/hermes-world'
 import { Route as FilesRouteImport } from './routes/files'
 import { Route as EchoStudioRouteImport } from './routes/echo-studio'
 import { Route as EarlyAccessRouteImport } from './routes/early-access'
+import { Route as DstnyDocumentsRouteImport } from './routes/dstny-documents'
+import { Route as DstnyCockpitRouteImport } from './routes/dstny-cockpit'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ConductorRouteImport } from './routes/conductor'
 import { Route as AgoraRouteImport } from './routes/agora'
@@ -124,6 +127,15 @@ import { Route as ApiSkillsHubSearchRouteImport } from './routes/api/skills/hub-
 import { Route as ApiSessionsSendRouteImport } from './routes/api/sessions/send'
 import { Route as ApiSessionsSearchRouteImport } from './routes/api/sessions/search'
 import { Route as ApiRunsActiveRouteImport } from './routes/api/runs/active'
+import { Route as ApiProjectsUpdateRouteImport } from './routes/api/projects/update'
+import { Route as ApiProjectsListRouteImport } from './routes/api/projects/list'
+import { Route as ApiProjectsCreateRouteImport } from './routes/api/projects/create'
+import { Route as ApiProjectsContentRouteImport } from './routes/api/projects/content'
+import { Route as ApiProjectsBriefRouteImport } from './routes/api/projects/brief'
+import { Route as ApiProjectsAgentActionRouteImport } from './routes/api/projects/agent-action'
+import { Route as ApiProjectsAddSourceRouteImport } from './routes/api/projects/add-source'
+import { Route as ApiProjectsAddDecisionRouteImport } from './routes/api/projects/add-decision'
+import { Route as ApiProjectsAddArtifactRouteImport } from './routes/api/projects/add-artifact'
 import { Route as ApiProfilesUpdateRouteImport } from './routes/api/profiles/update'
 import { Route as ApiProfilesToggleSkillRouteImport } from './routes/api/profiles/toggle-skill'
 import { Route as ApiProfilesSkillsRouteImport } from './routes/api/profiles/skills'
@@ -158,6 +170,12 @@ import { Route as ApiHermesTasksTaskIdRouteImport } from './routes/api/hermes-ta
 import { Route as ApiExternalMemorySearchRouteImport } from './routes/api/external-memory/search'
 import { Route as ApiExternalMemoryProvidersRouteImport } from './routes/api/external-memory/providers'
 import { Route as ApiExternalMemoryCandidatesRouteImport } from './routes/api/external-memory/candidates'
+import { Route as ApiDstnyTemplatesListRouteImport } from './routes/api/dstny-templates/list'
+import { Route as ApiDstnyDocumentsUploadRouteImport } from './routes/api/dstny-documents/upload'
+import { Route as ApiDstnyDocumentsUpdateRouteImport } from './routes/api/dstny-documents/update'
+import { Route as ApiDstnyDocumentsListRouteImport } from './routes/api/dstny-documents/list'
+import { Route as ApiDstnyDocumentsIngestRouteImport } from './routes/api/dstny-documents/ingest'
+import { Route as ApiDstnyDocumentsAnalyzePromptRouteImport } from './routes/api/dstny-documents/analyze-prompt'
 import { Route as ApiDashboardOverviewRouteImport } from './routes/api/dashboard/overview'
 import { Route as ApiClaudeTasksTaskIdRouteImport } from './routes/api/claude-tasks.$taskId'
 import { Route as ApiClaudeProxySplatRouteImport } from './routes/api/claude-proxy/$'
@@ -215,6 +233,11 @@ const ReserveRoute = ReserveRouteImport.update({
   path: '/reserve',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfilesRoute = ProfilesRouteImport.update({
   id: '/profiles',
   path: '/profiles',
@@ -263,6 +286,16 @@ const EchoStudioRoute = EchoStudioRouteImport.update({
 const EarlyAccessRoute = EarlyAccessRouteImport.update({
   id: '/early-access',
   path: '/early-access',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DstnyDocumentsRoute = DstnyDocumentsRouteImport.update({
+  id: '/dstny-documents',
+  path: '/dstny-documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DstnyCockpitRoute = DstnyCockpitRouteImport.update({
+  id: '/dstny-cockpit',
+  path: '/dstny-cockpit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -746,6 +779,51 @@ const ApiRunsActiveRoute = ApiRunsActiveRouteImport.update({
   path: '/api/runs/active',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiProjectsUpdateRoute = ApiProjectsUpdateRouteImport.update({
+  id: '/api/projects/update',
+  path: '/api/projects/update',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProjectsListRoute = ApiProjectsListRouteImport.update({
+  id: '/api/projects/list',
+  path: '/api/projects/list',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProjectsCreateRoute = ApiProjectsCreateRouteImport.update({
+  id: '/api/projects/create',
+  path: '/api/projects/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProjectsContentRoute = ApiProjectsContentRouteImport.update({
+  id: '/api/projects/content',
+  path: '/api/projects/content',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProjectsBriefRoute = ApiProjectsBriefRouteImport.update({
+  id: '/api/projects/brief',
+  path: '/api/projects/brief',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProjectsAgentActionRoute = ApiProjectsAgentActionRouteImport.update({
+  id: '/api/projects/agent-action',
+  path: '/api/projects/agent-action',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProjectsAddSourceRoute = ApiProjectsAddSourceRouteImport.update({
+  id: '/api/projects/add-source',
+  path: '/api/projects/add-source',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProjectsAddDecisionRoute = ApiProjectsAddDecisionRouteImport.update({
+  id: '/api/projects/add-decision',
+  path: '/api/projects/add-decision',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProjectsAddArtifactRoute = ApiProjectsAddArtifactRouteImport.update({
+  id: '/api/projects/add-artifact',
+  path: '/api/projects/add-artifact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiProfilesUpdateRoute = ApiProfilesUpdateRouteImport.update({
   id: '/api/profiles/update',
   path: '/api/profiles/update',
@@ -919,6 +997,37 @@ const ApiExternalMemoryCandidatesRoute =
     path: '/api/external-memory/candidates',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiDstnyTemplatesListRoute = ApiDstnyTemplatesListRouteImport.update({
+  id: '/api/dstny-templates/list',
+  path: '/api/dstny-templates/list',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDstnyDocumentsUploadRoute = ApiDstnyDocumentsUploadRouteImport.update({
+  id: '/api/dstny-documents/upload',
+  path: '/api/dstny-documents/upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDstnyDocumentsUpdateRoute = ApiDstnyDocumentsUpdateRouteImport.update({
+  id: '/api/dstny-documents/update',
+  path: '/api/dstny-documents/update',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDstnyDocumentsListRoute = ApiDstnyDocumentsListRouteImport.update({
+  id: '/api/dstny-documents/list',
+  path: '/api/dstny-documents/list',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDstnyDocumentsIngestRoute = ApiDstnyDocumentsIngestRouteImport.update({
+  id: '/api/dstny-documents/ingest',
+  path: '/api/dstny-documents/ingest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDstnyDocumentsAnalyzePromptRoute =
+  ApiDstnyDocumentsAnalyzePromptRouteImport.update({
+    id: '/api/dstny-documents/analyze-prompt',
+    path: '/api/dstny-documents/analyze-prompt',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiDashboardOverviewRoute = ApiDashboardOverviewRouteImport.update({
   id: '/api/dashboard/overview',
   path: '/api/dashboard/overview',
@@ -985,6 +1094,8 @@ export interface FileRoutesByFullPath {
   '/agora': typeof AgoraRoute
   '/conductor': typeof ConductorRoute
   '/dashboard': typeof DashboardRoute
+  '/dstny-cockpit': typeof DstnyCockpitRoute
+  '/dstny-documents': typeof DstnyDocumentsRoute
   '/early-access': typeof EarlyAccessRoute
   '/echo-studio': typeof EchoStudioRoute
   '/files': typeof FilesRoute
@@ -995,6 +1106,7 @@ export interface FileRoutesByFullPath {
   '/operations': typeof OperationsRoute
   '/playground': typeof PlaygroundRoute
   '/profiles': typeof ProfilesRoute
+  '/projects': typeof ProjectsRoute
   '/reserve': typeof ReserveRouteWithChildren
   '/settings': typeof SettingsRouteWithChildren
   '/skills': typeof SkillsRoute
@@ -1088,6 +1200,12 @@ export interface FileRoutesByFullPath {
   '/api/claude-proxy/$': typeof ApiClaudeProxySplatRoute
   '/api/claude-tasks/$taskId': typeof ApiClaudeTasksTaskIdRoute
   '/api/dashboard/overview': typeof ApiDashboardOverviewRoute
+  '/api/dstny-documents/analyze-prompt': typeof ApiDstnyDocumentsAnalyzePromptRoute
+  '/api/dstny-documents/ingest': typeof ApiDstnyDocumentsIngestRoute
+  '/api/dstny-documents/list': typeof ApiDstnyDocumentsListRoute
+  '/api/dstny-documents/update': typeof ApiDstnyDocumentsUpdateRoute
+  '/api/dstny-documents/upload': typeof ApiDstnyDocumentsUploadRoute
+  '/api/dstny-templates/list': typeof ApiDstnyTemplatesListRoute
   '/api/external-memory/candidates': typeof ApiExternalMemoryCandidatesRoute
   '/api/external-memory/providers': typeof ApiExternalMemoryProvidersRoute
   '/api/external-memory/search': typeof ApiExternalMemorySearchRoute
@@ -1122,6 +1240,15 @@ export interface FileRoutesByFullPath {
   '/api/profiles/skills': typeof ApiProfilesSkillsRoute
   '/api/profiles/toggle-skill': typeof ApiProfilesToggleSkillRoute
   '/api/profiles/update': typeof ApiProfilesUpdateRoute
+  '/api/projects/add-artifact': typeof ApiProjectsAddArtifactRoute
+  '/api/projects/add-decision': typeof ApiProjectsAddDecisionRoute
+  '/api/projects/add-source': typeof ApiProjectsAddSourceRoute
+  '/api/projects/agent-action': typeof ApiProjectsAgentActionRoute
+  '/api/projects/brief': typeof ApiProjectsBriefRoute
+  '/api/projects/content': typeof ApiProjectsContentRoute
+  '/api/projects/create': typeof ApiProjectsCreateRoute
+  '/api/projects/list': typeof ApiProjectsListRoute
+  '/api/projects/update': typeof ApiProjectsUpdateRoute
   '/api/runs/active': typeof ApiRunsActiveRoute
   '/api/sessions/search': typeof ApiSessionsSearchRoute
   '/api/sessions/send': typeof ApiSessionsSendRoute
@@ -1147,6 +1274,8 @@ export interface FileRoutesByTo {
   '/agora': typeof AgoraRoute
   '/conductor': typeof ConductorRoute
   '/dashboard': typeof DashboardRoute
+  '/dstny-cockpit': typeof DstnyCockpitRoute
+  '/dstny-documents': typeof DstnyDocumentsRoute
   '/early-access': typeof EarlyAccessRoute
   '/echo-studio': typeof EchoStudioRoute
   '/files': typeof FilesRoute
@@ -1157,6 +1286,7 @@ export interface FileRoutesByTo {
   '/operations': typeof OperationsRoute
   '/playground': typeof PlaygroundRoute
   '/profiles': typeof ProfilesRoute
+  '/projects': typeof ProjectsRoute
   '/reserve': typeof ReserveRouteWithChildren
   '/skills': typeof SkillsRoute
   '/swarm': typeof SwarmRoute
@@ -1249,6 +1379,12 @@ export interface FileRoutesByTo {
   '/api/claude-proxy/$': typeof ApiClaudeProxySplatRoute
   '/api/claude-tasks/$taskId': typeof ApiClaudeTasksTaskIdRoute
   '/api/dashboard/overview': typeof ApiDashboardOverviewRoute
+  '/api/dstny-documents/analyze-prompt': typeof ApiDstnyDocumentsAnalyzePromptRoute
+  '/api/dstny-documents/ingest': typeof ApiDstnyDocumentsIngestRoute
+  '/api/dstny-documents/list': typeof ApiDstnyDocumentsListRoute
+  '/api/dstny-documents/update': typeof ApiDstnyDocumentsUpdateRoute
+  '/api/dstny-documents/upload': typeof ApiDstnyDocumentsUploadRoute
+  '/api/dstny-templates/list': typeof ApiDstnyTemplatesListRoute
   '/api/external-memory/candidates': typeof ApiExternalMemoryCandidatesRoute
   '/api/external-memory/providers': typeof ApiExternalMemoryProvidersRoute
   '/api/external-memory/search': typeof ApiExternalMemorySearchRoute
@@ -1283,6 +1419,15 @@ export interface FileRoutesByTo {
   '/api/profiles/skills': typeof ApiProfilesSkillsRoute
   '/api/profiles/toggle-skill': typeof ApiProfilesToggleSkillRoute
   '/api/profiles/update': typeof ApiProfilesUpdateRoute
+  '/api/projects/add-artifact': typeof ApiProjectsAddArtifactRoute
+  '/api/projects/add-decision': typeof ApiProjectsAddDecisionRoute
+  '/api/projects/add-source': typeof ApiProjectsAddSourceRoute
+  '/api/projects/agent-action': typeof ApiProjectsAgentActionRoute
+  '/api/projects/brief': typeof ApiProjectsBriefRoute
+  '/api/projects/content': typeof ApiProjectsContentRoute
+  '/api/projects/create': typeof ApiProjectsCreateRoute
+  '/api/projects/list': typeof ApiProjectsListRoute
+  '/api/projects/update': typeof ApiProjectsUpdateRoute
   '/api/runs/active': typeof ApiRunsActiveRoute
   '/api/sessions/search': typeof ApiSessionsSearchRoute
   '/api/sessions/send': typeof ApiSessionsSendRoute
@@ -1309,6 +1454,8 @@ export interface FileRoutesById {
   '/agora': typeof AgoraRoute
   '/conductor': typeof ConductorRoute
   '/dashboard': typeof DashboardRoute
+  '/dstny-cockpit': typeof DstnyCockpitRoute
+  '/dstny-documents': typeof DstnyDocumentsRoute
   '/early-access': typeof EarlyAccessRoute
   '/echo-studio': typeof EchoStudioRoute
   '/files': typeof FilesRoute
@@ -1319,6 +1466,7 @@ export interface FileRoutesById {
   '/operations': typeof OperationsRoute
   '/playground': typeof PlaygroundRoute
   '/profiles': typeof ProfilesRoute
+  '/projects': typeof ProjectsRoute
   '/reserve': typeof ReserveRouteWithChildren
   '/settings': typeof SettingsRouteWithChildren
   '/skills': typeof SkillsRoute
@@ -1412,6 +1560,12 @@ export interface FileRoutesById {
   '/api/claude-proxy/$': typeof ApiClaudeProxySplatRoute
   '/api/claude-tasks/$taskId': typeof ApiClaudeTasksTaskIdRoute
   '/api/dashboard/overview': typeof ApiDashboardOverviewRoute
+  '/api/dstny-documents/analyze-prompt': typeof ApiDstnyDocumentsAnalyzePromptRoute
+  '/api/dstny-documents/ingest': typeof ApiDstnyDocumentsIngestRoute
+  '/api/dstny-documents/list': typeof ApiDstnyDocumentsListRoute
+  '/api/dstny-documents/update': typeof ApiDstnyDocumentsUpdateRoute
+  '/api/dstny-documents/upload': typeof ApiDstnyDocumentsUploadRoute
+  '/api/dstny-templates/list': typeof ApiDstnyTemplatesListRoute
   '/api/external-memory/candidates': typeof ApiExternalMemoryCandidatesRoute
   '/api/external-memory/providers': typeof ApiExternalMemoryProvidersRoute
   '/api/external-memory/search': typeof ApiExternalMemorySearchRoute
@@ -1446,6 +1600,15 @@ export interface FileRoutesById {
   '/api/profiles/skills': typeof ApiProfilesSkillsRoute
   '/api/profiles/toggle-skill': typeof ApiProfilesToggleSkillRoute
   '/api/profiles/update': typeof ApiProfilesUpdateRoute
+  '/api/projects/add-artifact': typeof ApiProjectsAddArtifactRoute
+  '/api/projects/add-decision': typeof ApiProjectsAddDecisionRoute
+  '/api/projects/add-source': typeof ApiProjectsAddSourceRoute
+  '/api/projects/agent-action': typeof ApiProjectsAgentActionRoute
+  '/api/projects/brief': typeof ApiProjectsBriefRoute
+  '/api/projects/content': typeof ApiProjectsContentRoute
+  '/api/projects/create': typeof ApiProjectsCreateRoute
+  '/api/projects/list': typeof ApiProjectsListRoute
+  '/api/projects/update': typeof ApiProjectsUpdateRoute
   '/api/runs/active': typeof ApiRunsActiveRoute
   '/api/sessions/search': typeof ApiSessionsSearchRoute
   '/api/sessions/send': typeof ApiSessionsSendRoute
@@ -1473,6 +1636,8 @@ export interface FileRouteTypes {
     | '/agora'
     | '/conductor'
     | '/dashboard'
+    | '/dstny-cockpit'
+    | '/dstny-documents'
     | '/early-access'
     | '/echo-studio'
     | '/files'
@@ -1483,6 +1648,7 @@ export interface FileRouteTypes {
     | '/operations'
     | '/playground'
     | '/profiles'
+    | '/projects'
     | '/reserve'
     | '/settings'
     | '/skills'
@@ -1576,6 +1742,12 @@ export interface FileRouteTypes {
     | '/api/claude-proxy/$'
     | '/api/claude-tasks/$taskId'
     | '/api/dashboard/overview'
+    | '/api/dstny-documents/analyze-prompt'
+    | '/api/dstny-documents/ingest'
+    | '/api/dstny-documents/list'
+    | '/api/dstny-documents/update'
+    | '/api/dstny-documents/upload'
+    | '/api/dstny-templates/list'
     | '/api/external-memory/candidates'
     | '/api/external-memory/providers'
     | '/api/external-memory/search'
@@ -1610,6 +1782,15 @@ export interface FileRouteTypes {
     | '/api/profiles/skills'
     | '/api/profiles/toggle-skill'
     | '/api/profiles/update'
+    | '/api/projects/add-artifact'
+    | '/api/projects/add-decision'
+    | '/api/projects/add-source'
+    | '/api/projects/agent-action'
+    | '/api/projects/brief'
+    | '/api/projects/content'
+    | '/api/projects/create'
+    | '/api/projects/list'
+    | '/api/projects/update'
     | '/api/runs/active'
     | '/api/sessions/search'
     | '/api/sessions/send'
@@ -1635,6 +1816,8 @@ export interface FileRouteTypes {
     | '/agora'
     | '/conductor'
     | '/dashboard'
+    | '/dstny-cockpit'
+    | '/dstny-documents'
     | '/early-access'
     | '/echo-studio'
     | '/files'
@@ -1645,6 +1828,7 @@ export interface FileRouteTypes {
     | '/operations'
     | '/playground'
     | '/profiles'
+    | '/projects'
     | '/reserve'
     | '/skills'
     | '/swarm'
@@ -1737,6 +1921,12 @@ export interface FileRouteTypes {
     | '/api/claude-proxy/$'
     | '/api/claude-tasks/$taskId'
     | '/api/dashboard/overview'
+    | '/api/dstny-documents/analyze-prompt'
+    | '/api/dstny-documents/ingest'
+    | '/api/dstny-documents/list'
+    | '/api/dstny-documents/update'
+    | '/api/dstny-documents/upload'
+    | '/api/dstny-templates/list'
     | '/api/external-memory/candidates'
     | '/api/external-memory/providers'
     | '/api/external-memory/search'
@@ -1771,6 +1961,15 @@ export interface FileRouteTypes {
     | '/api/profiles/skills'
     | '/api/profiles/toggle-skill'
     | '/api/profiles/update'
+    | '/api/projects/add-artifact'
+    | '/api/projects/add-decision'
+    | '/api/projects/add-source'
+    | '/api/projects/agent-action'
+    | '/api/projects/brief'
+    | '/api/projects/content'
+    | '/api/projects/create'
+    | '/api/projects/list'
+    | '/api/projects/update'
     | '/api/runs/active'
     | '/api/sessions/search'
     | '/api/sessions/send'
@@ -1796,6 +1995,8 @@ export interface FileRouteTypes {
     | '/agora'
     | '/conductor'
     | '/dashboard'
+    | '/dstny-cockpit'
+    | '/dstny-documents'
     | '/early-access'
     | '/echo-studio'
     | '/files'
@@ -1806,6 +2007,7 @@ export interface FileRouteTypes {
     | '/operations'
     | '/playground'
     | '/profiles'
+    | '/projects'
     | '/reserve'
     | '/settings'
     | '/skills'
@@ -1899,6 +2101,12 @@ export interface FileRouteTypes {
     | '/api/claude-proxy/$'
     | '/api/claude-tasks/$taskId'
     | '/api/dashboard/overview'
+    | '/api/dstny-documents/analyze-prompt'
+    | '/api/dstny-documents/ingest'
+    | '/api/dstny-documents/list'
+    | '/api/dstny-documents/update'
+    | '/api/dstny-documents/upload'
+    | '/api/dstny-templates/list'
     | '/api/external-memory/candidates'
     | '/api/external-memory/providers'
     | '/api/external-memory/search'
@@ -1933,6 +2141,15 @@ export interface FileRouteTypes {
     | '/api/profiles/skills'
     | '/api/profiles/toggle-skill'
     | '/api/profiles/update'
+    | '/api/projects/add-artifact'
+    | '/api/projects/add-decision'
+    | '/api/projects/add-source'
+    | '/api/projects/agent-action'
+    | '/api/projects/brief'
+    | '/api/projects/content'
+    | '/api/projects/create'
+    | '/api/projects/list'
+    | '/api/projects/update'
     | '/api/runs/active'
     | '/api/sessions/search'
     | '/api/sessions/send'
@@ -1959,6 +2176,8 @@ export interface RootRouteChildren {
   AgoraRoute: typeof AgoraRoute
   ConductorRoute: typeof ConductorRoute
   DashboardRoute: typeof DashboardRoute
+  DstnyCockpitRoute: typeof DstnyCockpitRoute
+  DstnyDocumentsRoute: typeof DstnyDocumentsRoute
   EarlyAccessRoute: typeof EarlyAccessRoute
   EchoStudioRoute: typeof EchoStudioRoute
   FilesRoute: typeof FilesRoute
@@ -1969,6 +2188,7 @@ export interface RootRouteChildren {
   OperationsRoute: typeof OperationsRoute
   PlaygroundRoute: typeof PlaygroundRoute
   ProfilesRoute: typeof ProfilesRoute
+  ProjectsRoute: typeof ProjectsRoute
   ReserveRoute: typeof ReserveRouteWithChildren
   SettingsRoute: typeof SettingsRouteWithChildren
   SkillsRoute: typeof SkillsRoute
@@ -2056,6 +2276,12 @@ export interface RootRouteChildren {
   ChatIndexRoute: typeof ChatIndexRoute
   ApiClaudeProxySplatRoute: typeof ApiClaudeProxySplatRoute
   ApiDashboardOverviewRoute: typeof ApiDashboardOverviewRoute
+  ApiDstnyDocumentsAnalyzePromptRoute: typeof ApiDstnyDocumentsAnalyzePromptRoute
+  ApiDstnyDocumentsIngestRoute: typeof ApiDstnyDocumentsIngestRoute
+  ApiDstnyDocumentsListRoute: typeof ApiDstnyDocumentsListRoute
+  ApiDstnyDocumentsUpdateRoute: typeof ApiDstnyDocumentsUpdateRoute
+  ApiDstnyDocumentsUploadRoute: typeof ApiDstnyDocumentsUploadRoute
+  ApiDstnyTemplatesListRoute: typeof ApiDstnyTemplatesListRoute
   ApiExternalMemoryCandidatesRoute: typeof ApiExternalMemoryCandidatesRoute
   ApiExternalMemoryProvidersRoute: typeof ApiExternalMemoryProvidersRoute
   ApiExternalMemorySearchRoute: typeof ApiExternalMemorySearchRoute
@@ -2078,6 +2304,15 @@ export interface RootRouteChildren {
   ApiProfilesSkillsRoute: typeof ApiProfilesSkillsRoute
   ApiProfilesToggleSkillRoute: typeof ApiProfilesToggleSkillRoute
   ApiProfilesUpdateRoute: typeof ApiProfilesUpdateRoute
+  ApiProjectsAddArtifactRoute: typeof ApiProjectsAddArtifactRoute
+  ApiProjectsAddDecisionRoute: typeof ApiProjectsAddDecisionRoute
+  ApiProjectsAddSourceRoute: typeof ApiProjectsAddSourceRoute
+  ApiProjectsAgentActionRoute: typeof ApiProjectsAgentActionRoute
+  ApiProjectsBriefRoute: typeof ApiProjectsBriefRoute
+  ApiProjectsContentRoute: typeof ApiProjectsContentRoute
+  ApiProjectsCreateRoute: typeof ApiProjectsCreateRoute
+  ApiProjectsListRoute: typeof ApiProjectsListRoute
+  ApiProjectsUpdateRoute: typeof ApiProjectsUpdateRoute
   ApiRunsActiveRoute: typeof ApiRunsActiveRoute
   ApiUpdateAgentRoute: typeof ApiUpdateAgentRoute
   ApiUpdateStatusRoute: typeof ApiUpdateStatusRoute
@@ -2150,6 +2385,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReserveRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profiles': {
       id: '/profiles'
       path: '/profiles'
@@ -2218,6 +2460,20 @@ declare module '@tanstack/react-router' {
       path: '/early-access'
       fullPath: '/early-access'
       preLoaderRoute: typeof EarlyAccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dstny-documents': {
+      id: '/dstny-documents'
+      path: '/dstny-documents'
+      fullPath: '/dstny-documents'
+      preLoaderRoute: typeof DstnyDocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dstny-cockpit': {
+      id: '/dstny-cockpit'
+      path: '/dstny-cockpit'
+      fullPath: '/dstny-cockpit'
+      preLoaderRoute: typeof DstnyCockpitRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -2892,6 +3148,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiRunsActiveRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/projects/update': {
+      id: '/api/projects/update'
+      path: '/api/projects/update'
+      fullPath: '/api/projects/update'
+      preLoaderRoute: typeof ApiProjectsUpdateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/projects/list': {
+      id: '/api/projects/list'
+      path: '/api/projects/list'
+      fullPath: '/api/projects/list'
+      preLoaderRoute: typeof ApiProjectsListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/projects/create': {
+      id: '/api/projects/create'
+      path: '/api/projects/create'
+      fullPath: '/api/projects/create'
+      preLoaderRoute: typeof ApiProjectsCreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/projects/content': {
+      id: '/api/projects/content'
+      path: '/api/projects/content'
+      fullPath: '/api/projects/content'
+      preLoaderRoute: typeof ApiProjectsContentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/projects/brief': {
+      id: '/api/projects/brief'
+      path: '/api/projects/brief'
+      fullPath: '/api/projects/brief'
+      preLoaderRoute: typeof ApiProjectsBriefRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/projects/agent-action': {
+      id: '/api/projects/agent-action'
+      path: '/api/projects/agent-action'
+      fullPath: '/api/projects/agent-action'
+      preLoaderRoute: typeof ApiProjectsAgentActionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/projects/add-source': {
+      id: '/api/projects/add-source'
+      path: '/api/projects/add-source'
+      fullPath: '/api/projects/add-source'
+      preLoaderRoute: typeof ApiProjectsAddSourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/projects/add-decision': {
+      id: '/api/projects/add-decision'
+      path: '/api/projects/add-decision'
+      fullPath: '/api/projects/add-decision'
+      preLoaderRoute: typeof ApiProjectsAddDecisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/projects/add-artifact': {
+      id: '/api/projects/add-artifact'
+      path: '/api/projects/add-artifact'
+      fullPath: '/api/projects/add-artifact'
+      preLoaderRoute: typeof ApiProjectsAddArtifactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/profiles/update': {
       id: '/api/profiles/update'
       path: '/api/profiles/update'
@@ -3128,6 +3447,48 @@ declare module '@tanstack/react-router' {
       path: '/api/external-memory/candidates'
       fullPath: '/api/external-memory/candidates'
       preLoaderRoute: typeof ApiExternalMemoryCandidatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/dstny-templates/list': {
+      id: '/api/dstny-templates/list'
+      path: '/api/dstny-templates/list'
+      fullPath: '/api/dstny-templates/list'
+      preLoaderRoute: typeof ApiDstnyTemplatesListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/dstny-documents/upload': {
+      id: '/api/dstny-documents/upload'
+      path: '/api/dstny-documents/upload'
+      fullPath: '/api/dstny-documents/upload'
+      preLoaderRoute: typeof ApiDstnyDocumentsUploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/dstny-documents/update': {
+      id: '/api/dstny-documents/update'
+      path: '/api/dstny-documents/update'
+      fullPath: '/api/dstny-documents/update'
+      preLoaderRoute: typeof ApiDstnyDocumentsUpdateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/dstny-documents/list': {
+      id: '/api/dstny-documents/list'
+      path: '/api/dstny-documents/list'
+      fullPath: '/api/dstny-documents/list'
+      preLoaderRoute: typeof ApiDstnyDocumentsListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/dstny-documents/ingest': {
+      id: '/api/dstny-documents/ingest'
+      path: '/api/dstny-documents/ingest'
+      fullPath: '/api/dstny-documents/ingest'
+      preLoaderRoute: typeof ApiDstnyDocumentsIngestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/dstny-documents/analyze-prompt': {
+      id: '/api/dstny-documents/analyze-prompt'
+      path: '/api/dstny-documents/analyze-prompt'
+      fullPath: '/api/dstny-documents/analyze-prompt'
+      preLoaderRoute: typeof ApiDstnyDocumentsAnalyzePromptRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/dashboard/overview': {
@@ -3428,6 +3789,8 @@ const rootRouteChildren: RootRouteChildren = {
   AgoraRoute: AgoraRoute,
   ConductorRoute: ConductorRoute,
   DashboardRoute: DashboardRoute,
+  DstnyCockpitRoute: DstnyCockpitRoute,
+  DstnyDocumentsRoute: DstnyDocumentsRoute,
   EarlyAccessRoute: EarlyAccessRoute,
   EchoStudioRoute: EchoStudioRoute,
   FilesRoute: FilesRoute,
@@ -3438,6 +3801,7 @@ const rootRouteChildren: RootRouteChildren = {
   OperationsRoute: OperationsRoute,
   PlaygroundRoute: PlaygroundRoute,
   ProfilesRoute: ProfilesRoute,
+  ProjectsRoute: ProjectsRoute,
   ReserveRoute: ReserveRouteWithChildren,
   SettingsRoute: SettingsRouteWithChildren,
   SkillsRoute: SkillsRoute,
@@ -3525,6 +3889,12 @@ const rootRouteChildren: RootRouteChildren = {
   ChatIndexRoute: ChatIndexRoute,
   ApiClaudeProxySplatRoute: ApiClaudeProxySplatRoute,
   ApiDashboardOverviewRoute: ApiDashboardOverviewRoute,
+  ApiDstnyDocumentsAnalyzePromptRoute: ApiDstnyDocumentsAnalyzePromptRoute,
+  ApiDstnyDocumentsIngestRoute: ApiDstnyDocumentsIngestRoute,
+  ApiDstnyDocumentsListRoute: ApiDstnyDocumentsListRoute,
+  ApiDstnyDocumentsUpdateRoute: ApiDstnyDocumentsUpdateRoute,
+  ApiDstnyDocumentsUploadRoute: ApiDstnyDocumentsUploadRoute,
+  ApiDstnyTemplatesListRoute: ApiDstnyTemplatesListRoute,
   ApiExternalMemoryCandidatesRoute: ApiExternalMemoryCandidatesRoute,
   ApiExternalMemoryProvidersRoute: ApiExternalMemoryProvidersRoute,
   ApiExternalMemorySearchRoute: ApiExternalMemorySearchRoute,
@@ -3547,6 +3917,15 @@ const rootRouteChildren: RootRouteChildren = {
   ApiProfilesSkillsRoute: ApiProfilesSkillsRoute,
   ApiProfilesToggleSkillRoute: ApiProfilesToggleSkillRoute,
   ApiProfilesUpdateRoute: ApiProfilesUpdateRoute,
+  ApiProjectsAddArtifactRoute: ApiProjectsAddArtifactRoute,
+  ApiProjectsAddDecisionRoute: ApiProjectsAddDecisionRoute,
+  ApiProjectsAddSourceRoute: ApiProjectsAddSourceRoute,
+  ApiProjectsAgentActionRoute: ApiProjectsAgentActionRoute,
+  ApiProjectsBriefRoute: ApiProjectsBriefRoute,
+  ApiProjectsContentRoute: ApiProjectsContentRoute,
+  ApiProjectsCreateRoute: ApiProjectsCreateRoute,
+  ApiProjectsListRoute: ApiProjectsListRoute,
+  ApiProjectsUpdateRoute: ApiProjectsUpdateRoute,
   ApiRunsActiveRoute: ApiRunsActiveRoute,
   ApiUpdateAgentRoute: ApiUpdateAgentRoute,
   ApiUpdateStatusRoute: ApiUpdateStatusRoute,
